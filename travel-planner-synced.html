@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYC + BOS · Ale & Ana · Oct 2026 · Synced</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root {
+  --bg:#0f0e0c;
+  --paper:#f4ede1;
+  --ink:#1a1815;
+  --accent:#ff4d2e;
+  --accent2:#ffd84d;
+  --green:#4a7c4e;
+  --blue:#2d4a7c;
+  --muted:#8a8275;
+  --line:#d9d0bf;
+}
+body {
+  font-family:'Fraunces', serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.grain::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0);
+  background-size: 3px 3px;
+  pointer-events:none;
+  z-index:1;
+  opacity:0.4;
+}
+.wrap { max-width:1200px; margin:0 auto; padding:20px 16px 100px; position:relative; z-index:2; }
+
+/* HEADER */
+header {
+  border-bottom:3px solid var(--ink);
+  padding-bottom:14px;
+  margin-bottom:20px;
+  position:relative;
+}
+.kicker {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+h1 {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:clamp(38px, 9vw, 72px);
+  line-height:0.92;
+  letter-spacing:-0.01em;
+}
+h1 .amp { color:var(--accent); font-style:italic; font-family:'Fraunces'; font-weight:400; }
+.sub {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-top:8px; font-family:'JetBrains Mono', monospace; font-size:11px;
+  color:var(--muted); flex-wrap:wrap; gap:8px;
+}
+
+/* TABS */
+.tabs {
+  display:flex; gap:4px; margin-bottom:20px;
+  overflow-x:auto; scrollbar-width:none;
+  border-bottom:1px solid var(--line);
+  padding-bottom:0;
+}
+.tabs::-webkit-scrollbar { display:none; }
+.tab {
+  padding:10px 14px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  background:none;
+  border:none;
+  cursor:pointer;
+  color:var(--muted);
+  white-space:nowrap;
+  border-bottom:3px solid transparent;
+  margin-bottom:-1px;
+  transition:all 0.2s;
+}
+.tab.active { color:var(--ink); border-bottom-color:var(--accent); }
+.tab:hover { color:var(--ink); }
+
+/* PANELS */
+.panel { display:none; animation:fade 0.3s ease; }
+.panel.active { display:block; }
+@keyframes fade { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+
+/* CARDS */
+.card {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.card.dark { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.card.dark .label { color:var(--accent2); }
+.card.accent { background:var(--accent); color:#fff; border-color:var(--ink); }
+
+.label {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.big-num {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:48px;
+  line-height:1;
+  letter-spacing:-0.02em;
+}
+.h2 {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:28px;
+  letter-spacing:0.01em;
+  margin-bottom:10px;
+  line-height:1;
+}
+.h3 {
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:18px;
+  margin-bottom:6px;
+}
+
+/* DAY CARDS */
+.day {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:2px;
+  margin-bottom:14px;
+  overflow:hidden;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.day-head {
+  display:flex; align-items:center; gap:14px;
+  padding:14px 18px;
+  background:var(--ink); color:var(--paper);
+  cursor:pointer; user-select:none;
+}
+.day-num {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:32px; line-height:1;
+  color:var(--accent2);
+}
+.day-info { flex:1; }
+.day-date {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; letter-spacing:0.2em;
+  color:var(--muted); text-transform:uppercase;
+}
+.day-title {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:20px; letter-spacing:0.02em;
+  margin-top:2px;
+}
+.day-toggle { font-size:20px; color:var(--accent2); }
+.day-body {
+  padding:0;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease, padding 0.4s ease;
+}
+.day.open .day-body { max-height:3000px; padding:18px; }
+.day.open .day-toggle { transform:rotate(45deg); transition:transform 0.3s; }
+
+/* ACTIVITY */
+.act {
+  border-left:3px solid var(--accent);
+  padding:8px 0 8px 14px;
+  margin-bottom:14px;
+}
+.act-time {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; letter-spacing:0.15em;
+  color:var(--accent); font-weight:600;
+}
+.act-name {
+  font-family:'Fraunces', serif;
+  font-weight:600; font-size:17px;
+  margin:2px 0 4px;
+}
+.act-desc { font-size:14px; line-height:1.5; color:#3a352d; }
+.act-meta {
+  display:flex; gap:10px; margin-top:6px; flex-wrap:wrap;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; color:var(--muted);
+}
+.tag {
+  display:inline-block;
+  padding:2px 8px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:50px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+.tag.hot { background:var(--accent); color:#fff; border-color:var(--accent); }
+.tag.cool { background:var(--blue); color:#fff; border-color:var(--blue); }
+.tag.eco { background:var(--green); color:#fff; border-color:var(--green); }
+
+/* WEATHER STRIP */
+.weather {
+  display:flex; gap:8px; padding:10px 14px;
+  background:var(--accent2);
+  border:1px solid var(--ink);
+  margin-bottom:14px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  align-items:center;
+}
+.weather b { font-family:'Bebas Neue'; font-size:18px; }
+
+/* BUDGET */
+.split-row {
+  display:grid; grid-template-columns: 1fr 80px 80px 80px 30px;
+  gap:8px; padding:10px 0;
+  border-bottom:1px dashed var(--line);
+  align-items:center;
+  font-size:13px;
+}
+.split-row.head {
+  font-family:'JetBrains Mono', monospace;
+  font-size:9px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border-bottom:2px solid var(--ink);
+  font-weight:600;
+}
+.split-row input, .split-row select {
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  padding:6px 8px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:2px;
+  width:100%;
+}
+.split-row .del-btn {
+  background:none; border:none; cursor:pointer;
+  color:var(--muted); font-size:18px; padding:4px;
+}
+.split-row .del-btn:hover { color:var(--accent); }
+
+.add-expense {
+  display:grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap:8px; padding:14px 0; margin-top:10px;
+  border-top:2px solid var(--ink);
+}
+.add-expense input, .add-expense select {
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:2px;
+}
+.btn {
+  padding:10px 16px;
+  background:var(--ink);
+  color:var(--paper);
+  border:none;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  cursor:pointer;
+  border-radius:2px;
+  font-weight:600;
+}
+.btn:hover { background:var(--accent); }
+.btn.full { width:100%; }
+.btn.outline { background:none; color:var(--ink); border:1px solid var(--ink); }
+
+.summary-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+
+/* TRANSPORT TABLE */
+.transport-row {
+  display:grid;
+  grid-template-columns: 1fr 70px 90px 90px;
+  gap:8px;
+  padding:10px 0;
+  border-bottom:1px dashed var(--line);
+  font-size:13px;
+  align-items:center;
+}
+.transport-row.head {
+  font-family:'JetBrains Mono', monospace;
+  font-size:9px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border-bottom:2px solid var(--ink);
+}
+.transport-row .pick {
+  background:var(--green); color:#fff;
+  padding:2px 6px; font-size:9px;
+  border-radius:2px; font-family:'JetBrains Mono', monospace;
+  letter-spacing:0.1em;
+  display:inline-block;
+  margin-left:6px;
+}
+
+/* APP CARDS */
+.app-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:10px;
+}
+.app {
+  padding:14px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:2px;
+}
+.app-name {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:20px;
+  letter-spacing:0.02em;
+}
+.app-cat {
+  font-family:'JetBrains Mono', monospace;
+  font-size:9px;
+  color:var(--accent);
+  text-transform:uppercase;
+  letter-spacing:0.15em;
+  margin-bottom:4px;
+}
+.app-desc { font-size:13px; line-height:1.5; }
+
+/* NOTES */
+.notes-box {
+  width:100%;
+  min-height:120px;
+  padding:14px;
+  border:1px solid var(--line);
+  background:#fff;
+  font-family:'Fraunces', serif;
+  font-size:14px;
+  resize:vertical;
+  border-radius:2px;
+}
+
+/* MOOD CHECK */
+.mood-buttons {
+  display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
+}
+.mood {
+  padding:10px 14px;
+  background:#fff;
+  border:1px solid var(--line);
+  cursor:pointer;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  border-radius:2px;
+}
+.mood:hover { background:var(--accent2); border-color:var(--ink); }
+.mood.selected { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+
+/* HACKS */
+.hack {
+  padding:12px 14px;
+  background:linear-gradient(135deg, var(--accent2) 0%, #ffe89c 100%);
+  border:1px solid var(--ink);
+  margin-bottom:8px;
+  border-radius:2px;
+  font-size:14px;
+  position:relative;
+  padding-left:36px;
+}
+.hack::before {
+  content:'⚡';
+  position:absolute;
+  left:12px; top:50%; transform:translateY(-50%);
+  font-size:16px;
+}
+
+/* DIVIDER */
+.div {
+  height:1px;
+  background:var(--line);
+  margin:18px 0;
+  position:relative;
+}
+.div::before {
+  content:'◆';
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  background:var(--paper);
+  padding:0 10px;
+  color:var(--accent);
+  font-size:10px;
+}
+
+@media (max-width:600px) {
+  .split-row { grid-template-columns: 1fr 80px 50px 50px 26px; font-size:12px; gap:6px; }
+  .split-row input, .split-row select { font-size:11px; padding:5px 6px; }
+  .add-expense { grid-template-columns: 1fr 1fr; gap:6px; }
+  .add-expense input, .add-expense select { font-size:11px; padding:7px 8px; }
+  .transport-row { grid-template-columns: 1fr 60px 70px 70px; font-size:12px; }
+  .big-num { font-size:36px; }
+}
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(100px);
+  background:var(--ink); color:var(--accent2);
+  padding:12px 20px; border-radius:2px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; letter-spacing:0.1em;
+  text-transform:uppercase;
+  z-index:1000;
+  transition:transform 0.3s;
+  box-shadow:3px 3px 0 var(--accent);
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+
+.empty {
+  text-align:center;
+  padding:30px 20px;
+  color:var(--muted);
+  font-style:italic;
+}
+
+/* SYNC STATUS */
+.sync-status {
+  position:fixed; top:10px; right:10px;
+  background:var(--ink); color:var(--accent2);
+  padding:6px 12px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; letter-spacing:0.1em;
+  text-transform:uppercase;
+  border-radius:50px;
+  z-index:900;
+  display:flex; align-items:center; gap:6px;
+  box-shadow:2px 2px 0 var(--accent);
+}
+.sync-dot {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--accent2);
+  animation:pulse 2s infinite;
+}
+.sync-dot.error { background:#ff4d2e; animation:none; }
+.sync-dot.success { background:#4a7c4e; animation:none; }
+@keyframes pulse {
+  0%, 100% { opacity:1; }
+  50% { opacity:0.4; }
+}
+
+/* SETUP MODAL */
+.setup-modal {
+  position:fixed; inset:0;
+  background:rgba(15,14,12,0.95);
+  z-index:9999;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+}
+.setup-modal.hidden { display:none; }
+.setup-card {
+  background:var(--paper);
+  border:3px solid var(--ink);
+  box-shadow:6px 6px 0 var(--accent);
+  padding:24px;
+  max-width:500px;
+  width:100%;
+}
+.setup-card h2 {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:32px;
+  line-height:1;
+  margin-bottom:8px;
+}
+.setup-card .setup-kicker {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.setup-input {
+  width:100%;
+  padding:12px;
+  border:2px solid var(--ink);
+  background:#fff;
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  border-radius:2px;
+  margin:14px 0;
+}
+.setup-card p { font-size:13px; line-height:1.6; margin-bottom:8px; }
+
+/* REFRESH BUTTON */
+.refresh-btn {
+  margin-left:6px;
+  background:none;
+  border:1px solid var(--ink);
+  padding:4px 10px;
+  cursor:pointer;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  border-radius:50px;
+}
+.refresh-btn:hover { background:var(--ink); color:var(--accent2); }
+</style>
+</head>
+<body class="grain">
+
+<!-- SETUP MODAL (primera vez) -->
+<div class="setup-modal" id="setup-modal">
+  <div class="setup-card">
+    <div class="setup-kicker">★ PRIMERA VEZ ★</div>
+    <h2>CONECTAR AL SHEET</h2>
+    <p>Pega aquí la URL del Apps Script que les compartió Ale (la que termina en <code style="background:var(--ink); color:var(--accent2); padding:2px 6px; font-size:11px;">/exec</code>):</p>
+    <input type="text" id="setup-url" class="setup-input" placeholder="https://script.google.com/macros/s/.../exec">
+    <p style="color:var(--muted); font-size:11px;">Esta URL conecta tu app al Google Sheet compartido. Solo la pides una vez por dispositivo.</p>
+    <button class="btn full" id="setup-save">CONECTAR</button>
+  </div>
+</div>
+
+<!-- SYNC STATUS -->
+<div class="sync-status" id="sync-status">
+  <span class="sync-dot" id="sync-dot"></span>
+  <span id="sync-text">Conectando...</span>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="kicker">★ Travel Dossier · Oct 3–15, 2026 ★</div>
+    <h1>NYC <span class="amp">&</span> BOSTON</h1>
+    <div class="sub">
+      <span>ALE × ANA · TWO BEST FRIENDS · LGBT-FRIENDLY</span>
+      <span id="counter">— LOADING —</span>
+    </div>
+    <div style="margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <button class="refresh-btn" id="refresh-btn">⟳ Refrescar datos</button>
+      <button class="refresh-btn" id="open-sheet-btn">📊 Abrir Sheet</button>
+      <span style="font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--muted);" id="last-sync">—</span>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="overview">📌 Resumen</button>
+    <button class="tab" data-tab="itinerary">📅 Itinerario</button>
+    <button class="tab" data-tab="budget">💸 Presupuesto</button>
+    <button class="tab" data-tab="transport">🚇 Transporte</button>
+    <button class="tab" data-tab="apps">📱 Apps</button>
+    <button class="tab" data-tab="notes">📝 Notas</button>
+  </div>
+
+  <!-- ============== OVERVIEW ============== -->
+  <div class="panel active" id="overview">
+
+    <div class="summary-grid">
+      <div class="card dark">
+        <div class="label">Días totales</div>
+        <div class="big-num">11</div>
+        <div style="font-size:11px; opacity:0.7; margin-top:4px;">3 oct → 15 oct</div>
+      </div>
+      <div class="card">
+        <div class="label">NYC</div>
+        <div class="big-num">7</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">noches midtown</div>
+      </div>
+      <div class="card">
+        <div class="label">Boston</div>
+        <div class="big-num">3</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">noches airbnb</div>
+      </div>
+      <div class="card accent">
+        <div class="label" style="color:#fff; opacity:0.8;">Clima esperado</div>
+        <div class="big-num">15–20°</div>
+        <div style="font-size:11px; opacity:0.9; margin-top:4px;">otoño, ~7 días lluvia</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">⚡ Lo primero que tienes que saber</div>
+      <div style="font-size:14px; line-height:1.7;">
+        <p style="margin-bottom:10px;"><b>Llegan domingo 4 oct ~4 AM a JFK.</b> Su hotel (Club Wyndham Midtown 45) no permite check-in tan temprano (estándar es 4 PM), así que el plan es: dejar maletas en bell desk apenas lleguen, salir a desayunar/caminar por Midtown y volver a hacer check-in formal en la tarde.</p>
+        <p style="margin-bottom:10px;"><b>El Wyndham Midtown 45</b> queda en W 45th St entre 7th y 8th Ave — literalmente a 2 cuadras de Times Square. Ubicación premium para metro: están sobre líneas A/C/E, 1/2/3, N/Q/R/W y B/D/F/M.</p>
+        <p style="margin-bottom:10px;"><b>Octubre en NYC y Boston</b> es otoño en su mejor momento. Días con máximas de 19°C (66°F) y mínimas de 12°C (54°F). Lluvia ocasional (~7-8 días al mes). Empacar capas, chaqueta liviana impermeable, jeans, suéter, zapatos cómodos para caminar mucho.</p>
+        <p><b>11 oct tarde:</b> traslado NYC → Boston. Recomiendo Amtrak Northeast Regional desde Moynihan/Penn Station (a 5 cuadras del hotel) — ver pestaña Transporte.</p>
+      </div>
+    </div>
+
+    <div class="card dark">
+      <div class="h2" style="color:var(--accent2);">🌤️ Pronóstico promedio</div>
+      <div class="weather" style="background:var(--accent2); color:var(--ink); margin-bottom:8px;">
+        <span>NYC EARLY OCT</span> <b>20°/12°C</b> · sol predominante · ~3 días lluvia primera mitad
+      </div>
+      <div class="weather" style="background:#a8c4e8; color:var(--ink); margin-bottom:0;">
+        <span>BOSTON MID OCT</span> <b>17°/8°C</b> · más fresco · foliage en pico
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">🎯 Cómo usar esta herramienta</div>
+      <div style="font-size:14px; line-height:1.7;">
+        <p style="margin-bottom:8px;"><b>📅 Itinerario:</b> día por día con horarios, costos y opciones según energía. Toca cada día para expandir.</p>
+        <p style="margin-bottom:8px;"><b>💸 Presupuesto:</b> registra cada gasto. Marca si es compartido (50/50) o personal. Ve en tiempo real cuánto debe cada uno.</p>
+        <p style="margin-bottom:8px;"><b>🚇 Transporte:</b> tablas de comparación con tiempos, costos y la opción recomendada en cada ruta.</p>
+        <p style="margin-bottom:8px;"><b>📱 Apps:</b> las apps que sí valen la pena descargar antes del viaje.</p>
+        <p><b>📝 Notas:</b> espacio libre para guardar links, ideas, restaurantes que les recomienden, etc.</p>
+        <p style="margin-top:10px; padding:10px; background:var(--paper); border-left:3px solid var(--accent);"><b>💾 Todo se guarda automático.</b> Pueden cerrar y volver a abrir desde cualquier momento — sus datos se quedan ahí.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">🏳️‍🌈 Vibe del viaje</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+        <span class="tag hot">DRAG SHOWS</span>
+        <span class="tag cool">ROOFTOPS</span>
+        <span class="tag eco">THRIFT</span>
+        <span class="tag">CAFÉS</span>
+        <span class="tag">PHOTODUMP</span>
+        <span class="tag hot">VIDA NOCTURNA</span>
+        <span class="tag eco">AFFORDABLE EATS</span>
+        <span class="tag cool">TURISMO CLÁSICO</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============== ITINERARY ============== -->
+  <div class="panel" id="itinerary">
+    <div id="days-container"></div>
+  </div>
+
+  <!-- ============== BUDGET ============== -->
+  <div class="panel" id="budget">
+
+    <!-- Fila 1: Totales generales -->
+    <div class="summary-grid">
+      <div class="card dark">
+        <div class="label">Total gastado</div>
+        <div class="big-num" id="total-spent">$0</div>
+        <div style="font-size:11px; opacity:0.7; margin-top:4px;" id="total-spent-cop">COP $0</div>
+      </div>
+      <div class="card">
+        <div class="label">Compartido</div>
+        <div class="big-num" id="total-shared">$0</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="total-shared-cop">COP $0 · 50/50</div>
+      </div>
+      <div class="card">
+        <div class="label">Personal</div>
+        <div class="big-num" id="total-personal">$0</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="total-personal-cop">COP $0</div>
+      </div>
+    </div>
+
+    <!-- Fila 2: Gasto REAL individual -->
+    <div class="card" style="background:var(--ink); color:var(--paper); border-color:var(--ink); padding:18px; margin-bottom:14px;">
+      <div class="h2" style="color:var(--accent2); margin-bottom:14px;">💰 Gasto real individual</div>
+      <div style="font-size:12px; opacity:0.7; margin-bottom:14px; line-height:1.5;">
+        Cuánto le costó realmente el viaje a cada uno = sus gastos personales + la mitad justa de los gastos compartidos.
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div style="background:var(--accent); padding:14px; border-radius:2px;">
+          <div class="label" style="color:#fff; opacity:0.9;">ALEJANDRO</div>
+          <div class="big-num" id="ale-total">$0</div>
+          <div style="font-size:11px; opacity:0.95; margin-top:4px;" id="ale-total-cop">COP $0</div>
+          <div style="font-size:11px; opacity:0.85; margin-top:10px; line-height:1.5;" id="ale-breakdown">
+            Personal: $0<br>+ Mitad shared: $0
+          </div>
+        </div>
+        <div style="background:var(--blue); padding:14px; border-radius:2px;">
+          <div class="label" style="color:var(--accent2);">ANA</div>
+          <div class="big-num" id="ana-total">$0</div>
+          <div style="font-size:11px; opacity:0.95; margin-top:4px;" id="ana-total-cop">COP $0</div>
+          <div style="font-size:11px; opacity:0.85; margin-top:10px; line-height:1.5;" id="ana-breakdown">
+            Personal: $0<br>+ Mitad shared: $0
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fila 3: Saldos / balance pendiente -->
+    <div class="summary-grid" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+      <div class="card accent">
+        <div class="label" style="color:#fff; opacity:0.9;">Saldo Ale</div>
+        <div class="big-num" id="ale-balance">$0</div>
+        <div style="font-size:11px; opacity:0.9; margin-top:4px;" id="ale-balance-cop">COP $0</div>
+        <div style="font-size:10px; opacity:0.85; margin-top:6px; font-family:'JetBrains Mono', monospace;" id="ale-balance-label">— sin gastos shared —</div>
+      </div>
+      <div class="card" style="background:var(--blue); color:#fff; border-color:var(--ink);">
+        <div class="label" style="color:var(--accent2);">Saldo Ana</div>
+        <div class="big-num" id="ana-balance">$0</div>
+        <div style="font-size:11px; opacity:0.9; margin-top:4px;" id="ana-balance-cop">COP $0</div>
+        <div style="font-size:10px; opacity:0.85; margin-top:6px; font-family:'JetBrains Mono', monospace;" id="ana-balance-label">— sin gastos shared —</div>
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg, var(--accent2) 0%, #ffe89c 100%); border:1px solid var(--ink);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <div class="label">Tasa de cambio actual</div>
+          <div style="font-family:'Bebas Neue', sans-serif; font-size:24px; line-height:1;">1 USD = <span id="rate-display">3667</span> COP</div>
+          <div style="font-size:11px; color:var(--ink); opacity:0.7; margin-top:2px;">Editable — actualiza según la TRM del día</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="number" id="rate-input" value="3667" step="1" style="width:90px; padding:8px 10px; border:1px solid var(--ink); background:#fff; border-radius:2px; font-family:'JetBrains Mono', monospace; font-size:13px;">
+          <button class="btn" id="rate-update">Actualizar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">⚖️ Quién debe a quién</div>
+      <div id="settlement" style="font-size:16px; padding:10px; background:var(--paper); border-left:3px solid var(--green); font-family:'Fraunces';">
+        Sin gastos aún.
+      </div>
+      <div style="margin-top:14px; font-size:12px; color:var(--muted); line-height:1.6;">
+        <b>Cómo funciona:</b> El <b>gasto real individual</b> (cards negras de arriba) muestra lo que efectivamente le costará el viaje a cada uno. Los <b>saldos</b> de abajo muestran quién aportó de más/menos en los gastos compartidos. Ej: si Ale pagó $40 compartidos, Ana le debe $20 → saldo Ale +$20, saldo Ana -$20.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">➕ Agregar gasto</div>
+      <div class="add-expense">
+        <input type="text" id="exp-desc" placeholder="Descripción (ej: Dim sum Joe's Shanghai)">
+        <input type="number" id="exp-amount" placeholder="Monto" step="0.01">
+        <select id="exp-currency">
+          <option value="USD">💵 USD</option>
+          <option value="COP">💰 COP</option>
+        </select>
+        <select id="exp-payer">
+          <option value="ale">Pagó Ale</option>
+          <option value="ana">Pagó Ana</option>
+        </select>
+      </div>
+      <div class="add-expense" style="border-top:none; padding-top:0;">
+        <select id="exp-type">
+          <option value="shared">Compartido 50/50</option>
+          <option value="personal">Personal</option>
+        </select>
+        <select id="exp-category">
+          <option value="🍽️ Comida">🍽️ Comida</option>
+          <option value="🏨 Hospedaje">🏨 Hospedaje</option>
+          <option value="🚇 Transporte">🚇 Transporte</option>
+          <option value="🎭 Actividades">🎭 Actividades</option>
+          <option value="🛍️ Compras">🛍️ Compras</option>
+          <option value="🍹 Bares/Noche">🍹 Bares/Noche</option>
+          <option value="☕ Café">☕ Café</option>
+          <option value="🏷️ Otros">🏷️ Otros</option>
+        </select>
+        <select id="exp-city">
+          <option value="NYC">NYC</option>
+          <option value="BOS">Boston</option>
+          <option value="—">— Pre-viaje</option>
+        </select>
+        <button class="btn" id="add-exp-btn">Agregar gasto</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">📊 Historial de gastos</div>
+      <div class="split-row head">
+        <div>Descripción</div>
+        <div>Monto</div>
+        <div>Pagó</div>
+        <div>Tipo</div>
+        <div></div>
+      </div>
+      <div id="expenses-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="h2">⚡ Hacks para ahorrar</div>
+      <div class="hack"><b>OMNY tap-to-pay:</b> en NYC simplemente acerca tu tarjeta contactless o celular en el torniquete del metro. Después de 12 viajes en 7 días seguidos = ¡resto de la semana GRATIS!</div>
+      <div class="hack"><b>Happy Hour rules:</b> casi todos los bares en NYC y Boston tienen happy hour 4–7 PM. Tragos $6-9 vs $15-18 después. Pídelos siempre antes de las 7.</div>
+      <div class="hack"><b>Lunch specials:</b> muchos restaurantes que en la noche cobran $30+ tienen lunch combos por $12-15. Especialmente sushi, ramen, dim sum.</div>
+      <div class="hack"><b>NYC Museum free hours:</b> MoMA viernes 4-8 PM GRATIS (UNIQLO Free Friday Nights). Whitney los viernes 7-10 PM pay-what-you-wish. Brooklyn Museum primer sábado de mes gratis.</div>
+      <div class="hack"><b>TKTS Times Square:</b> tickets de Broadway con 30-50% descuento ese mismo día. Llegar a las 3 PM aprox.</div>
+      <div class="hack"><b>Pizza por dollar slice:</b> $1.50 pizza spots: 2 Bros Pizza, 99¢ Fresh. Para "real" NYC slice: Joe's, Prince St Pizza, Scarr's ($4-5).</div>
+      <div class="hack"><b>Free Staten Island Ferry:</b> Vista gratis de la Estatua de la Libertad. No necesitas pagar el tour de $30. Sale del Whitehall Terminal.</div>
+      <div class="hack"><b>Boston: Charlie Card vs cash:</b> $2.40 con Charlie Card vs $2.90 cash en el T. Compra una en cualquier estación.</div>
+      <div class="hack"><b>Uber Pool/Lyft Shared:</b> hasta 40% más barato que Uber X si no tienes afán. En NYC ahora se llama "UberX Share".</div>
+    </div>
+
+  </div>
+
+  <!-- ============== TRANSPORT ============== -->
+  <div class="panel" id="transport">
+
+    <div class="card dark">
+      <div class="h2" style="color:var(--accent2);">🛬 JFK → Hotel (4 oct ~4 AM)</div>
+      <div style="font-size:13px; opacity:0.85; margin-bottom:12px; line-height:1.6;">
+        Llegan ~4 AM domingo. El metro funciona 24h pero a esa hora con maletas tras un vuelo largo, está bien justificable un Uber/taxi. Plan recomendado abajo:
+      </div>
+      <div style="background:var(--paper); color:var(--ink); padding:12px; border-radius:2px;">
+        <div class="transport-row head">
+          <div>Opción</div><div>Tiempo</div><div>Costo (2 pax)</div><div>Recomendado</div>
+        </div>
+        <div class="transport-row">
+          <div><b>Uber/Lyft</b><br><span style="font-size:11px; color:var(--muted);">door-to-door, llegando madrugada</span></div>
+          <div>45-60 min</div>
+          <div>$80-110</div>
+          <div><span class="pick">SÍ ★</span></div>
+        </div>
+        <div class="transport-row">
+          <div><b>Taxi amarillo</b><br><span style="font-size:11px; color:var(--muted);">tarifa fija</span></div>
+          <div>45-60 min</div>
+          <div>~$70 + tip $14 = $84</div>
+          <div>Buena alt.</div>
+        </div>
+        <div class="transport-row">
+          <div><b>AirTrain + LIRR</b><br><span style="font-size:11px; color:var(--muted);">cambio en Jamaica</span></div>
+          <div>50-60 min</div>
+          <div>~$23 ($11.50 c/u)</div>
+          <div>Solo si vienen ligeros</div>
+        </div>
+        <div class="transport-row">
+          <div><b>AirTrain + Subway E</b><br><span style="font-size:11px; color:var(--muted);">más lento, con maletas pésimo</span></div>
+          <div>75-90 min</div>
+          <div>~$22.80</div>
+          <div>No a las 4 AM</div>
+        </div>
+      </div>
+      <div style="margin-top:10px; padding:10px; background:var(--accent); color:#fff; border-radius:2px; font-size:13px;">
+        <b>💡 Mi recomendación:</b> Uber XL si traen mucha maleta (~$90-100), split en 2 = $45-50 c/u. Después de un vuelo nocturno con escala desde Bogotá vía Panamá, vale la pena el confort. Pidan el Uber DESPUÉS de pasar inmigración y recoger maletas.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">🗽 Moverse en NYC (4-11 oct)</div>
+      <div class="transport-row head">
+        <div>Modo</div><div>Tiempo típico</div><div>Costo</div><div>Cuándo usar</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚇 Subway (OMNY)</b></div>
+        <div>15-30 min</div>
+        <div>$2.90/viaje</div>
+        <div>★ default</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚌 Bus</b></div>
+        <div>20-40 min</div>
+        <div>$2.90/viaje</div>
+        <div>Crosstown</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚶 Caminar</b></div>
+        <div>1-20 cuadras</div>
+        <div>FREE</div>
+        <div>★ Manhattan</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚕 Uber/Lyft</b></div>
+        <div>10-25 min</div>
+        <div>$15-30</div>
+        <div>Noche / lluvia</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚲 Citi Bike day</b></div>
+        <div>variable</div>
+        <div>$19/día</div>
+        <div>Hudson River / parques</div>
+      </div>
+      <div style="margin-top:12px; padding:12px; background:var(--paper); border:1px solid var(--line); font-size:13px;">
+        <b>💡 Hack OMNY:</b> usen tap-to-pay con su tarjeta contactless o Apple/Google Pay. <b>Después de 12 viajes en 7 días, el resto de la semana es gratis</b> (fare cap automático). No compren MetroCard física a menos que su tarjeta no funcione contactless.
+      </div>
+    </div>
+
+    <div class="card accent">
+      <div class="h2" style="color:#fff;">🚆 NYC → BOSTON (11 oct PM)</div>
+      <div style="background:#fff; color:var(--ink); padding:14px; border-radius:2px; margin-top:8px;">
+        <div class="transport-row head">
+          <div>Opción</div><div>Tiempo</div><div>Costo c/u</div><div>Veredicto</div>
+        </div>
+        <div class="transport-row">
+          <div><b>Amtrak Northeast Regional</b><br><span style="font-size:11px; color:var(--muted);">Penn Station → South Station, downtown-to-downtown</span></div>
+          <div>~4h 15m</div>
+          <div>$60-120</div>
+          <div><span class="pick">★ MEJOR OPCIÓN</span></div>
+        </div>
+        <div class="transport-row">
+          <div><b>Amtrak Acela</b><br><span style="font-size:11px; color:var(--muted);">más rápido pero mucho más caro</span></div>
+          <div>3h 36m</div>
+          <div>$150-300+</div>
+          <div>Solo si sobra plata</div>
+        </div>
+        <div class="transport-row">
+          <div><b>FlixBus / Greyhound</b><br><span style="font-size:11px; color:var(--muted);">desde Midtown, más barato</span></div>
+          <div>4h 20m</div>
+          <div>$17-60</div>
+          <div>Si buscan ahorrar</div>
+        </div>
+        <div class="transport-row">
+          <div><b>Vuelo (LGA/JFK→BOS)</b><br><span style="font-size:11px; color:var(--muted);">con tiempo a aeropuerto + seguridad</span></div>
+          <div>3-4h total</div>
+          <div>$80-200</div>
+          <div>No vale la pena</div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:13px;">
+        <b>💡 Mi recomendación:</b> <b>Amtrak Northeast Regional</b>. Penn Station queda a 5 cuadras del hotel (caminable), llegan a South Station Boston que está céntrico. Reserven con 2-3 semanas de anticipación para precios de $60-80. Si quieren ahorrar más, FlixBus es buena opción pero el tráfico hacia Boston puede atrasarlos.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">🦞 Moverse en Boston (11-14 oct)</div>
+      <div class="transport-row head">
+        <div>Modo</div><div>Tiempo</div><div>Costo</div><div>Cuándo usar</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚇 The T (subway)</b><br><span style="font-size:11px; color:var(--muted);">Charlie Card</span></div>
+        <div>10-25 min</div>
+        <div>$2.40/viaje</div>
+        <div>★ default</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚶 Caminar</b></div>
+        <div>variable</div>
+        <div>FREE</div>
+        <div>★ Boston es chiquito</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚕 Uber/Lyft</b></div>
+        <div>8-20 min</div>
+        <div>$10-25</div>
+        <div>Noche / lluvia</div>
+      </div>
+      <div class="transport-row">
+        <div><b>🚲 Bluebikes day</b></div>
+        <div>variable</div>
+        <div>$10/día</div>
+        <div>Esplanade / Harvard</div>
+      </div>
+    </div>
+
+    <div class="card dark">
+      <div class="h2" style="color:var(--accent2);">✈️ Airbnb → BOS Logan (14 oct PM)</div>
+      <div style="font-size:13px; opacity:0.85; line-height:1.6; margin-bottom:10px;">
+        Vuelo sale 7:05 PM. Lleguen al aeropuerto a las 5:00 PM (2h antes para Basic Economy con maletas que facturar).
+      </div>
+      <div style="background:var(--paper); color:var(--ink); padding:12px; border-radius:2px;">
+        <div class="transport-row head">
+          <div>Opción</div><div>Tiempo</div><div>Costo (2 pax)</div><div>Pick</div>
+        </div>
+        <div class="transport-row">
+          <div><b>Silver Line SL1 (bus T)</b><br><span style="font-size:11px; color:var(--muted);">desde South Station, GRATIS al aeropuerto</span></div>
+          <div>20-30 min</div>
+          <div><b>FREE</b> ★</div>
+          <div><span class="pick">SÍ ★</span></div>
+        </div>
+        <div class="transport-row">
+          <div><b>Uber/Lyft</b><br><span style="font-size:11px; color:var(--muted);">door-to-door con maletas</span></div>
+          <div>15-25 min</div>
+          <div>$25-45</div>
+          <div>Backup</div>
+        </div>
+        <div class="transport-row">
+          <div><b>The T Blue Line</b><br><span style="font-size:11px; color:var(--muted);">+ shuttle gratis Massport</span></div>
+          <div>25-40 min</div>
+          <div>$4.80</div>
+          <div>OK</div>
+        </div>
+      </div>
+      <div style="margin-top:10px; font-size:13px; opacity:0.9;">
+        <b>💡 La Silver Line SL1 hacia Logan Airport es GRATIS</b> en dirección al aeropuerto desde South Station. Es el hack más conocido de Boston.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============== APPS ============== -->
+  <div class="panel" id="apps">
+
+    <div class="card">
+      <div class="h2">📲 Apps esenciales (descargar antes de viajar)</div>
+      <div class="app-grid">
+
+        <div class="app">
+          <div class="app-cat">★ Imprescindible</div>
+          <div class="app-name">Citymapper</div>
+          <div class="app-desc">La MEJOR app de transporte público para NYC y Boston. Te dice qué subway, qué salida, cuánto cuesta, alternativa caminando vs Uber. Más precisa que Google Maps en ciudades.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">★ Imprescindible</div>
+          <div class="app-name">Google Maps</div>
+          <div class="app-desc">Descarguen offline NYC y Boston antes. Listas guardadas para tus spots favoritos. Modo street view para reconocer entradas de bares.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Transporte</div>
+          <div class="app-name">Transit App</div>
+          <div class="app-desc">Alternativa a Citymapper, muy buena para tiempo real del metro NYC y MBTA Boston.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Transporte</div>
+          <div class="app-name">Uber + Lyft</div>
+          <div class="app-desc">Tener AMBAS. A veces Lyft está $10 más barato. Comparen antes de pedir.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Ahorro</div>
+          <div class="app-name">Too Good To Go</div>
+          <div class="app-desc">Comida sobrante de restaurantes/cafés a 50-70% off. Bagels, pasta, postres por $4-6. Funciona genial en NYC.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Ahorro</div>
+          <div class="app-name">OpenTable</div>
+          <div class="app-desc">Reservas de restaurantes + puntos. Algunos restaurantes ofrecen 30% descuento por reserva en horarios específicos ("Experiences"). Crucial para NYC.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Comida</div>
+          <div class="app-name">Resy</div>
+          <div class="app-desc">Para restaurantes más cool/hipster que no están en OpenTable. Muchos lugares LGBT-friendly y bares trendy de NYC usan Resy.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Cultura</div>
+          <div class="app-name">TodayTix</div>
+          <div class="app-desc">Tickets de Broadway con descuento y "rush tickets" (lotería para shows del mismo día desde $25). Mucho más fácil que ir a TKTS Times Square.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Vida Nocturna</div>
+          <div class="app-name">The Infatuation</div>
+          <div class="app-desc">Reviews de comida MUY confiables en NYC, Boston. Listas tipo "best brunch in West Village" curadas por foodies.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">LGBT</div>
+          <div class="app-name">GayCities</div>
+          <div class="app-desc">Guía de bares, eventos y drag shows LGBT en NYC y Boston actualizada. También sirve Time Out para listings de drag.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">LGBT</div>
+          <div class="app-name">Grindr / HER / Scruff</div>
+          <div class="app-desc">Para conectar con locales LGBT. Modo "Explore" funciona en ambas ciudades. Muchos eventos pop-up se enteran ahí.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Pagos</div>
+          <div class="app-name">Splitwise</div>
+          <div class="app-desc">Alternativa a esta herramienta si quieren algo solo para gastos. Súper visual, calcula saldos automáticamente.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Pagos</div>
+          <div class="app-name">Venmo / Zelle</div>
+          <div class="app-desc">Si conocen a alguien en USA, lo más fácil para que les transfiera/transfieran. Pero entre Uds 2, mejor un acumulado al final.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Compras</div>
+          <div class="app-name">Beyond Retro / Depop</div>
+          <div class="app-desc">Para encontrar thrift shops y vintage curado. Mapa de tiendas en NYC. Brooklyn (Williamsburg, Bushwick) es la meca.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Café</div>
+          <div class="app-name">Beanhunter</div>
+          <div class="app-desc">Specialty coffee shops aesthetic en ambas ciudades. Reseñas honestas, fotos del lugar.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Clima</div>
+          <div class="app-name">AccuWeather / Weather.com</div>
+          <div class="app-desc">Más precisas que el iPhone weather por horas. Revísenla cada noche para planear el día siguiente.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Foto</div>
+          <div class="app-name">VSCO / Dispo</div>
+          <div class="app-desc">Para que el photodump quede aesthetic. Filtros A6, AL3, M5 son los más usados ahora.</div>
+        </div>
+
+        <div class="app">
+          <div class="app-cat">Conectividad</div>
+          <div class="app-name">Airalo / Holafly</div>
+          <div class="app-desc">eSIM para USA. ~$20-30 por 10GB. Activan al llegar, no necesitan SIM física. Imprescindible.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card dark">
+      <div class="h2" style="color:var(--accent2);">💳 Antes de salir de Bogotá</div>
+      <div style="font-size:14px; line-height:1.7; opacity:0.95;">
+        <p>• Avisar a sus bancos del viaje (fechas y ciudades) para que no bloqueen las tarjetas.</p>
+        <p>• Llevar <b>dos tarjetas mínimo</b> cada uno, idealmente una Visa/MC y una Amex. Algunos lugares no aceptan Amex.</p>
+        <p>• Algo de cash en USD: $100-200 para tips, food trucks, drag shows (donde tip las queens en cash es muy importante).</p>
+        <p>• Activar Apple Pay / Google Pay con la tarjeta — usan OMNY así sin necesidad de tarjeta física.</p>
+        <p>• Descargar eSIM Airalo antes de viajar — activan al aterrizar sin esperar.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============== NOTES ============== -->
+  <div class="panel" id="notes">
+
+    <div class="card">
+      <div class="h2">📝 Notas libres</div>
+      <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">
+        Para guardar links, recomendaciones que les den, restaurantes que vean en Instagram, etc.
+      </div>
+      <textarea id="notes-text" class="notes-box" placeholder="Escribe aquí... se guarda automáticamente."></textarea>
+    </div>
+
+    <div class="card">
+      <div class="h2">📷 Wishlist photodump</div>
+      <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">
+        Spots aesthetic para tu carrete:
+      </div>
+      <textarea id="wishlist-text" class="notes-box" placeholder="Ej: foto en escaleras Joker, Washington Square Park arch, Brooklyn Bridge atardecer..."></textarea>
+    </div>
+
+    <div class="card accent">
+      <div class="h2" style="color:#fff;">🚨 Datos clave en caso de emergencia</div>
+      <div style="background:#fff; color:var(--ink); padding:14px; margin-top:10px; font-size:13px; line-height:1.8; border-radius:2px;">
+        <b>911</b> — emergencias en USA (policía/bomberos/ambulancia)<br>
+        <b>311</b> — info no urgente NYC<br>
+        <b>Embajada Colombia NYC</b> — 10 East 46th St (a 6 cuadras del hotel) · +1 212 798 9000<br>
+        <b>Consulado Colombia Boston</b> — 31 Saint James Ave, Suite 905 · +1 617 536 6222<br>
+        <b>Trevor Project Lifeline</b> — 1-866-488-7386 (apoyo LGBT 24/7)<br>
+        <b>Wyndham Midtown 45</b> — 205 W 45th St, NYC · ver confirmación de reserva para teléfono<br>
+        <b>Copa Airlines USA</b> — 1-800-359-2672<br>
+        <b>American Airlines</b> — 1-800-433-7300
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2">🔄 Resetear datos</div>
+      <div style="font-size:13px; margin-bottom:10px;">
+        Si quieren empezar de cero (borrar todos los gastos y notas guardados):
+      </div>
+      <button class="btn outline" id="reset-btn">Borrar todos los datos</button>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Guardado ✓</div>
+
+<script>
+// ============================================================
+// TRAVEL PLANNER · FRONTEND con BACKEND sincronizado
+// Toda la data vive en Google Sheets vía Apps Script
+// ============================================================
+
+// ============= STATE =============
+let API_URL = '';
+let itinerary = [];
+let expenses = [];
+let notes = '';
+let wishlist = '';
+let exchangeRate = 3667;
+let isSyncing = false;
+let lastSyncTime = null;
+
+// ============= UTILS =============
+function $(s) { return document.querySelector(s); }
+function $$(s) { return document.querySelectorAll(s); }
+function fmt(n) { return '$' + Number(n).toFixed(2); }
+function fmtCOP(n) {
+  const rounded = Math.round(Number(n));
+  const sign = rounded < 0 ? '-' : '';
+  const abs = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return sign + 'COP $' + abs;
+}
+function toUSD(amount, currency) {
+  return currency === 'COP' ? Number(amount) / exchangeRate : Number(amount);
+}
+function toCOP(amountUSD) {
+  return Number(amountUSD) * exchangeRate;
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1500);
+}
+function setSyncStatus(state, msg) {
+  const dot = $('#sync-dot');
+  const text = $('#sync-text');
+  dot.className = 'sync-dot ' + (state === 'syncing' ? '' : state);
+  text.textContent = msg;
+  if (state === 'success') {
+    lastSyncTime = new Date();
+    $('#last-sync').textContent = 'Última sync: ' + lastSyncTime.toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit'});
+  }
+}
+
+// ============= BACKEND CALLS =============
+async function apiGet(action) {
+  if (!API_URL) throw new Error('No hay API_URL configurada');
+  const url = `${API_URL}?action=${action}`;
+  const res = await fetch(url);
+  const json = await res.json();
+  if (!json.success) throw new Error(json.error || 'Error en el backend');
+  return json.data;
+}
+
+async function apiPost(action, data) {
+  if (!API_URL) throw new Error('No hay API_URL configurada');
+  // Apps Script no permite headers custom en simple requests → usamos text/plain
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    mode: 'cors',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+    body: JSON.stringify({ action, data })
+  });
+  const json = await res.json();
+  if (!json.success) throw new Error(json.error || 'Error en el backend');
+  return json.data;
+}
+
+async function loadAll() {
+  if (isSyncing) return;
+  isSyncing = true;
+  setSyncStatus('syncing', 'Sincronizando...');
+  try {
+    const data = await apiGet('getAll');
+    expenses = data.expenses || [];
+    notes = data.notes || '';
+    wishlist = data.wishlist || '';
+    itinerary = data.itinerary || [];
+    exchangeRate = parseFloat(data.config?.exchangeRate) || 3667;
+
+    // Actualizar UI
+    $('#notes-text').value = notes;
+    $('#wishlist-text').value = wishlist;
+    $('#rate-input').value = Math.round(exchangeRate);
+    $('#rate-display').textContent = Math.round(exchangeRate);
+    renderItinerary();
+    updateBudget();
+    setSyncStatus('success', '✓ Sincronizado');
+  } catch (err) {
+    console.error(err);
+    setSyncStatus('error', '✗ Error de sync');
+    toast('Error sincronizando: ' + err.message);
+  } finally {
+    isSyncing = false;
+  }
+}
+
+// ============= TABS =============
+$$('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    $$('.tab').forEach(x => x.classList.remove('active'));
+    $$('.panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    $('#' + t.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ============= COUNTDOWN =============
+function updateCounter() {
+  const start = new Date('2026-10-03T18:17:00-05:00');
+  const end = new Date('2026-10-15T12:51:00-05:00');
+  const now = new Date();
+  let txt = '';
+  if (now < start) {
+    const days = Math.ceil((start - now) / (1000*60*60*24));
+    txt = `T-MINUS ${days} DÍAS PARA DESPEGAR`;
+  } else if (now < end) {
+    const days = Math.ceil((end - now) / (1000*60*60*24));
+    txt = `EN VIAJE · ${days} DÍAS RESTANTES`;
+  } else {
+    txt = '✓ VIAJE COMPLETADO';
+  }
+  $('#counter').textContent = txt;
+}
+
+// ============= ITINERARY =============
+function renderItinerary() {
+  const wrapEl = $('#days-container');
+  if (!itinerary || itinerary.length === 0) {
+    wrapEl.innerHTML = '<div class="empty">Itinerario no cargado. Toca "Refrescar datos" arriba ↑</div>';
+    return;
+  }
+  wrapEl.innerHTML = itinerary.map((d, idx) => `
+    <div class="day" data-idx="${idx}">
+      <div class="day-head">
+        <div class="day-num">${String(d.day).padStart(2,'0')}</div>
+        <div class="day-info">
+          <div class="day-date">${d.date} · ${d.city}</div>
+          <div class="day-title">${d.title}</div>
+        </div>
+        <div class="day-toggle">+</div>
+      </div>
+      <div class="day-body">
+        <div class="weather">
+          <span>🌤️</span> <b>${d.weather}</b> · ENERGÍA: ${d.energy}
+        </div>
+        ${(d.activities || []).map(a => `
+          <div class="act">
+            <div class="act-time">${a.time}</div>
+            <div class="act-name">${a.name}</div>
+            <div class="act-desc">${a.desc}</div>
+            <div class="act-meta">
+              ${(a.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  $$('.day-head').forEach(h => {
+    h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+  });
+}
+
+// ============= BUDGET =============
+function renderExpenses() {
+  const list = $('#expenses-list');
+  if (!expenses || expenses.length === 0) {
+    list.innerHTML = '<div class="empty">Sin gastos aún. Agrega el primero arriba ↑</div>';
+    return;
+  }
+  list.innerHTML = expenses.slice().reverse().map(e => {
+    const curr = e.currency || 'USD';
+    const displayAmount = curr === 'COP' ? fmtCOP(e.amount) : fmt(e.amount);
+    const usdEquiv = toUSD(e.amount, curr);
+    const convertedDisplay = curr === 'COP'
+      ? `≈ ${fmt(usdEquiv)}`
+      : `≈ ${fmtCOP(toCOP(e.amount))}`;
+    return `
+      <div class="split-row">
+        <div>
+          <b>${e.desc}</b>
+          <br><span style="font-size:10px; color:var(--muted);">${e.category} · ${e.city}</span>
+        </div>
+        <div>
+          <b>${displayAmount}</b>
+          <br><span style="font-size:10px; color:var(--muted);">${convertedDisplay}</span>
+        </div>
+        <div>${e.payer === 'ale' ? 'Ale' : 'Ana'}</div>
+        <div><span class="tag ${e.type === 'shared' ? 'eco' : ''}">${e.type === 'shared' ? '50/50' : 'Personal'}</span></div>
+        <div><button class="del-btn" data-del="${e.id}">×</button></div>
+      </div>
+    `;
+  }).join('');
+  $$('[data-del]').forEach(b => {
+    b.addEventListener('click', async () => {
+      if (confirm('¿Eliminar este gasto? Se borrará del Sheet para ambos.')) {
+        try {
+          setSyncStatus('syncing', 'Borrando...');
+          await apiPost('deleteExpense', { id: b.dataset.del });
+          await loadAll();
+          toast('Gasto eliminado ✓');
+        } catch (err) {
+          toast('Error: ' + err.message);
+          setSyncStatus('error', '✗ Error');
+        }
+      }
+    });
+  });
+}
+
+function updateBudget() {
+  let totalSpent = 0, totalShared = 0, totalPersonal = 0;
+  let aleShared = 0, anaShared = 0;
+  let alePersonal = 0, anaPersonal = 0;
+
+  expenses.forEach(e => {
+    const curr = e.currency || 'USD';
+    const amountUSD = toUSD(e.amount, curr);
+    totalSpent += amountUSD;
+    if (e.type === 'shared') {
+      totalShared += amountUSD;
+      if (e.payer === 'ale') aleShared += amountUSD;
+      else anaShared += amountUSD;
+    } else {
+      totalPersonal += amountUSD;
+      if (e.payer === 'ale') alePersonal += amountUSD;
+      else anaPersonal += amountUSD;
+    }
+  });
+
+  const fairShare = totalShared / 2;
+  const aleBalance = aleShared - fairShare;   // si positivo, Ana le debe
+  const anaBalance = anaShared - fairShare;
+
+  // Gasto REAL individual = lo personal + la mitad justa de lo compartido
+  const aleRealTotal = alePersonal + fairShare;
+  const anaRealTotal = anaPersonal + fairShare;
+
+  // === Fila 1: Totales generales ===
+  $('#total-spent').textContent = fmt(totalSpent);
+  $('#total-shared').textContent = fmt(totalShared);
+  $('#total-personal').textContent = fmt(totalPersonal);
+  $('#total-spent-cop').textContent = fmtCOP(toCOP(totalSpent));
+  $('#total-shared-cop').textContent = fmtCOP(toCOP(totalShared)) + ' · 50/50';
+  $('#total-personal-cop').textContent = fmtCOP(toCOP(totalPersonal));
+
+  // === Fila 2: Gasto real individual ===
+  $('#ale-total').textContent = fmt(aleRealTotal);
+  $('#ale-total-cop').textContent = fmtCOP(toCOP(aleRealTotal));
+  $('#ale-breakdown').innerHTML = `Personal: ${fmt(alePersonal)}<br>+ Mitad shared: ${fmt(fairShare)}`;
+
+  $('#ana-total').textContent = fmt(anaRealTotal);
+  $('#ana-total-cop').textContent = fmtCOP(toCOP(anaRealTotal));
+  $('#ana-breakdown').innerHTML = `Personal: ${fmt(anaPersonal)}<br>+ Mitad shared: ${fmt(fairShare)}`;
+
+  // === Fila 3: Saldos ===
+  $('#ale-balance').textContent = (aleBalance >= 0 ? '+' : '') + fmt(aleBalance);
+  $('#ana-balance').textContent = (anaBalance >= 0 ? '+' : '') + fmt(anaBalance);
+  $('#ale-balance-cop').textContent = (aleBalance >= 0 ? '+' : '') + fmtCOP(toCOP(aleBalance));
+  $('#ana-balance-cop').textContent = (anaBalance >= 0 ? '+' : '') + fmtCOP(toCOP(anaBalance));
+
+  // Labels de saldo (qué significa el número)
+  if (totalShared === 0) {
+    $('#ale-balance-label').textContent = '— sin gastos shared —';
+    $('#ana-balance-label').textContent = '— sin gastos shared —';
+  } else {
+    $('#ale-balance-label').textContent = aleBalance > 0 ? 'le deben' : (aleBalance < 0 ? 'debe' : 'a mano');
+    $('#ana-balance-label').textContent = anaBalance > 0 ? 'le deben' : (anaBalance < 0 ? 'debe' : 'a mano');
+  }
+
+  // === Settlement ===
+  const sett = $('#settlement');
+  if (totalShared === 0) {
+    sett.innerHTML = 'Sin gastos compartidos aún.';
+    sett.style.borderLeftColor = 'var(--muted)';
+  } else if (Math.abs(aleBalance) < 0.01) {
+    sett.innerHTML = `<b>✓ Están a mano</b> en gastos compartidos.<br>
+      <span style="font-size:13px; color:var(--muted);">Cada uno aportó ${fmt(fairShare)} (${fmtCOP(toCOP(fairShare))}).</span>`;
+    sett.style.borderLeftColor = 'var(--green)';
+  } else if (aleBalance > 0) {
+    sett.innerHTML = `<b>Ana le debe a Ale: ${fmt(aleBalance)}</b><br>
+      <span style="font-size:14px;">≈ ${fmtCOP(toCOP(aleBalance))}</span><br>
+      <span style="font-size:12px; color:var(--muted);">Ale aportó ${fmt(aleShared)} · Ana aportó ${fmt(anaShared)} · Total ${fmt(totalShared)} · Mitad ${fmt(fairShare)}.</span>`;
+    sett.style.borderLeftColor = 'var(--accent)';
+  } else {
+    sett.innerHTML = `<b>Ale le debe a Ana: ${fmt(-aleBalance)}</b><br>
+      <span style="font-size:14px;">≈ ${fmtCOP(toCOP(-aleBalance))}</span><br>
+      <span style="font-size:12px; color:var(--muted);">Ana aportó ${fmt(anaShared)} · Ale aportó ${fmt(aleShared)} · Total ${fmt(totalShared)} · Mitad ${fmt(fairShare)}.</span>`;
+    sett.style.borderLeftColor = 'var(--accent)';
+  }
+
+  renderExpenses();
+}
+
+$('#add-exp-btn').addEventListener('click', async () => {
+  const desc = $('#exp-desc').value.trim();
+  const amount = parseFloat($('#exp-amount').value);
+  if (!desc || !amount || amount <= 0) {
+    toast('Falta descripción o monto');
+    return;
+  }
+  const expense = {
+    desc,
+    amount,
+    currency: $('#exp-currency').value,
+    payer: $('#exp-payer').value,
+    type: $('#exp-type').value,
+    category: $('#exp-category').value,
+    city: $('#exp-city').value
+  };
+  try {
+    setSyncStatus('syncing', 'Guardando...');
+    await apiPost('addExpense', expense);
+    $('#exp-desc').value = '';
+    $('#exp-amount').value = '';
+    await loadAll();
+    toast('Gasto agregado ✓');
+  } catch (err) {
+    toast('Error: ' + err.message);
+    setSyncStatus('error', '✗ Error');
+  }
+});
+
+$('#rate-update').addEventListener('click', async () => {
+  const newRate = parseFloat($('#rate-input').value);
+  if (!newRate || newRate <= 0) {
+    toast('Tasa inválida');
+    return;
+  }
+  try {
+    setSyncStatus('syncing', 'Actualizando tasa...');
+    await apiPost('updateRate', { rate: newRate });
+    exchangeRate = newRate;
+    $('#rate-display').textContent = Math.round(exchangeRate);
+    updateBudget();
+    setSyncStatus('success', '✓ Sincronizado');
+    toast(`Tasa actualizada ✓`);
+  } catch (err) {
+    toast('Error: ' + err.message);
+  }
+});
+
+// ============= NOTES =============
+let notesTO, wishTO;
+$('#notes-text').addEventListener('input', (e) => {
+  notes = e.target.value;
+  clearTimeout(notesTO);
+  notesTO = setTimeout(async () => {
+    try {
+      setSyncStatus('syncing', 'Guardando notas...');
+      await apiPost('updateNotes', { notes });
+      setSyncStatus('success', '✓ Sincronizado');
+    } catch (err) {
+      setSyncStatus('error', '✗ Error');
+    }
+  }, 1500);
+});
+$('#wishlist-text').addEventListener('input', (e) => {
+  wishlist = e.target.value;
+  clearTimeout(wishTO);
+  wishTO = setTimeout(async () => {
+    try {
+      setSyncStatus('syncing', 'Guardando wishlist...');
+      await apiPost('updateWishlist', { wishlist });
+      setSyncStatus('success', '✓ Sincronizado');
+    } catch (err) {
+      setSyncStatus('error', '✗ Error');
+    }
+  }, 1500);
+});
+
+// ============= RESET =============
+$('#reset-btn').addEventListener('click', async () => {
+  if (confirm('¿BORRAR todos los gastos y notas del Sheet? Se borra para ambos. NO se puede deshacer.')) {
+    try {
+      setSyncStatus('syncing', 'Borrando...');
+      await apiPost('resetAll', {});
+      await loadAll();
+      toast('Datos borrados');
+    } catch (err) {
+      toast('Error: ' + err.message);
+    }
+  }
+});
+
+// ============= REFRESH y SHEET =============
+$('#refresh-btn').addEventListener('click', loadAll);
+
+$('#open-sheet-btn').addEventListener('click', () => {
+  // Extraer ID del Sheet desde la URL de Apps Script no es directo, así que lo guardamos aparte
+  const sheetUrl = localStorage.getItem('sheetUrl');
+  if (sheetUrl) {
+    window.open(sheetUrl, '_blank');
+  } else {
+    const url = prompt('Pega la URL del Google Sheet (para abrirlo directo):');
+    if (url) {
+      localStorage.setItem('sheetUrl', url);
+      window.open(url, '_blank');
+    }
+  }
+});
+
+// ============= SETUP MODAL =============
+$('#setup-save').addEventListener('click', () => {
+  const url = $('#setup-url').value.trim();
+  if (!url || !url.includes('script.google.com')) {
+    alert('Por favor pega una URL válida de Apps Script (debe contener script.google.com y terminar en /exec)');
+    return;
+  }
+  localStorage.setItem('apiUrl', url);
+  API_URL = url;
+  $('#setup-modal').classList.add('hidden');
+  loadAll();
+});
+
+// ============= INIT =============
+(async function init() {
+  updateCounter();
+  setInterval(updateCounter, 60000);
+
+  // Cargar URL del backend si existe
+  API_URL = localStorage.getItem('apiUrl') || '';
+  if (!API_URL) {
+    $('#setup-modal').classList.remove('hidden');
+    setSyncStatus('error', 'Sin conectar');
+    return;
+  }
+  $('#setup-modal').classList.add('hidden');
+  await loadAll();
+
+  // Auto-refresh cada 60 segundos
+  setInterval(() => {
+    if (!document.hidden) loadAll();
+  }, 60000);
+
+  // Refresh cuando el tab vuelve a estar visible
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) loadAll();
+  });
+})();
+</script>
+
+</body>
+</html>
